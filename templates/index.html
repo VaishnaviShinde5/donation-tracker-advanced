@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced Donation Tracker</title>
+    <style>
+        body { font-family: Arial; background: #eef2f3; margin: 30px; }
+        h1 { text-align: center; color: #2c3e50; }
+        form { background: #fff; padding: 20px; width: 400px; margin: auto; border-radius: 10px; box-shadow: 0 0 10px #bbb; }
+        input, textarea { width: 100%; padding: 8px; margin: 8px 0; }
+        button { background: #28a745; color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer; }
+        .block { background: #fff; padding: 10px; border-radius: 8px; margin: 10px auto; width: 90%; box-shadow: 0 0 5px #999; }
+        .footer { text-align:center; margin-top:20px; color:#555; }
+    </style>
+</head>
+<body>
+    <h1>🔗 Blockchain Donation Tracker (Advanced)</h1>
+    <form method="POST" action="/donate">
+        <input type="text" name="name" placeholder="Donor Name" required>
+        <input type="number" name="amount" placeholder="Donation Amount" required>
+        <textarea name="message" placeholder="Message" required></textarea>
+        <button type="submit">Add Donation (Mine Block)</button>
+    </form>
+
+    <h2 style="text-align:center;">Donation Blocks</h2>
+    <p style="text-align:center;">Blockchain Valid: {{ '✅ True' if valid else '❌ False' }}</p>
+
+    {% for block in chain %}
+    <div class="block">
+        <p><b>Block #{{ block.index }}</b></p>
+        <p><b>Timestamp:</b> {{ block.timestamp | format_time }}</p>
+        <p><b>Data:</b> {{ block.data }}</p>
+        <p><b>Hash:</b> {{ block.hash }}</p>
+        <p><b>Previous Hash:</b> {{ block.previous_hash }}</p>
+    </div>
+    {% endfor %}
+
+    <div class="footer">
+        <p>View full chain as JSON → <a href="/chain">/chain</a></p>
+    </div>
+</body>
+</html>
